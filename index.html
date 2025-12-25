@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiran's Thoughtful Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="background-animation">
+        <div class="gradient-layer"></div>
+        <div class="particles-container" id="particlesContainer"></div>
+        <div class="waves-container" id="wavesContainer"></div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div class="screen welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <!-- Animated Avatar -->
+            <div class="avatar-container" id="welcomeAvatarContainer">
+                <div class="avatar" id="welcomeAvatar">
+                    <div class="avatar-face">
+                        <div class="eyes">
+                            <div class="eye left-eye"></div>
+                            <div class="eye right-eye"></div>
+                        </div>
+                        <div class="smile"></div>
+                    </div>
+                </div>
+                <div class="avatar-glow"></div>
+            </div>
+            
+            <!-- Welcome Text -->
+            <div class="welcome-text">
+                <h1 class="welcome-title">
+                    <span class="word">Welcome,</span>
+                    <span class="word">Kiran</span>
+                    <span class="flower">🌸</span>
+                </h1>
+                <p class="welcome-subtitle">
+                    <span class="word">This space was thoughtfully</span>
+                    <span class="word">designed just for you</span>
+                    <span class="word">by Haroon Nawaz</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOB Unlock Screen -->
+    <div class="screen unlock-screen hidden" id="unlockScreen">
+        <div class="unlock-content">
+            <div class="unlock-avatar-container">
+                <div class="avatar unlock-avatar" id="unlockAvatar">
+                    <div class="avatar-face">
+                        <div class="eyes">
+                            <div class="eye left-eye"></div>
+                            <div class="eye right-eye"></div>
+                        </div>
+                        <div class="smile"></div>
+                    </div>
+                </div>
+                <div class="avatar-sparkles"></div>
+            </div>
+            
+            <div class="unlock-text">
+                <h2 class="unlock-title">🌸 Personal Space 🌸</h2>
+                <p class="unlock-subtitle">Please enter your special date to continue</p>
+            </div>
+            
+            <div class="dob-input-container">
+                <div class="input-group">
+                    <input type="date" id="dobInput" class="dob-input" min="1990-01-01" max="2024-12-31">
+                    <div class="input-hint">Enter the date that's special to you (dd/mm/yyyy)</div>
+                </div>
+                <button class="unlock-btn" id="unlockBtn">
+                    <span class="btn-text">Unlock Your Space</span>
+                    <span class="btn-icon">🔓</span>
+                </button>
+                <div class="dob-hint">Hint: It's 2 March 2005</div>
+            </div>
+            
+            <div class="unlock-message hidden" id="unlockMessage">
+                <div class="message-content">
+                    <p class="message-text">Welcome back, Kiran 🌸</p>
+                    <p class="message-subtext">This space is yours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interface -->
+    <main class="main-container hidden" id="mainContainer">
+        <!-- Floating Avatar -->
+        <div class="floating-avatar-container" id="floatingAvatarContainer">
+            <div class="floating-avatar" id="mainAvatar">
+                <div class="avatar-face">
+                    <div class="eyes">
+                        <div class="eye left-eye"></div>
+                        <div class="eye right-eye"></div>
+                    </div>
+                    <div class="mouth" id="avatarMouth"></div>
+                </div>
+            </div>
+            <div class="avatar-aura"></div>
+            <div class="avatar-sparkles"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="date-display" id="dateDisplay">
+                    <!-- Date populated by JS -->
+                </div>
+                <div class="header-text">
+                    <h1 class="app-title">Hello, Kiran</h1>
+                    <p class="app-subtitle">Your thoughtful space awaits</p>
+                </div>
+                <div class="daily-spark" id="dailySpark" title="Click for daily surprise">
+                    <div class="spark-icon">✨</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mood Interaction Panel -->
+        <section class="section mood-panel">
+            <h2 class="section-title">How would you like to feel today?</h2>
+            <div class="mood-buttons">
+                <button class="mood-btn focus-btn" data-mood="focus">
+                    <span class="btn-icon">🎯</span>
+                    <span class="btn-text">Focus</span>
+                </button>
+                <button class="mood-btn relax-btn" data-mood="relax">
+                    <span class="btn-icon">🌊</span>
+                    <span class="btn-text">Relax</span>
+                </button>
+                <button class="mood-btn reflect-btn" data-mood="reflect">
+                    <span class="btn-icon">📖</span>
+                    <span class="btn-text">Reflect</span>
+                </button>
+                <button class="mood-btn motivated-btn" data-mood="motivated">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text">Motivated</span>
+                </button>
+            </div>
+            <div class="mood-message-container">
+                <div class="mood-message" id="moodMessage">
+                    <p>Select a mood to begin your experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thought Generator -->
+        <section class="section thought-generator">
+            <h2 class="section-title">A small thought for you</h2>
+            <div class="thought-container">
+                <div class="thought-display" id="thoughtDisplay">
+                    <p class="initial-thought">Your presence makes a difference, Kiran.</p>
+                </div>
+                <button class="thought-btn" id="generateThoughtBtn">
+                    <span class="btn-icon">💭</span>
+                    <span class="btn-text">Show another thoughtful line</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Daily Focus Card -->
+        <section class="section focus-card">
+            <h2 class="section-title">Today's Focus</h2>
+            <div class="focus-container">
+                <div class="focus-input-container">
+                    <input 
+                        type="text" 
+                        id="focusInput" 
+                        class="focus-input" 
+                        placeholder="What would you like to focus on today?"
+                        maxlength="80"
+                    >
+                    <button class="save-btn" id="saveFocusBtn">
+                        <span class="save-icon">💾</span>
+                        <span class="save-text">Save Focus</span>
+                    </button>
+                </div>
+                <div class="saved-focus" id="savedFocus">
+                    <p class="placeholder">Your focus for today will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hidden Surprise Button -->
+        <div class="surprise-container">
+            <button class="surprise-btn" id="surpriseBtn" title="Click for a little surprise">
+                <span class="surprise-icon">🎁</span>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="credit">Designed & built by Haroon Nawaz</p>
+                <p class="copyright">A thoughtful digital experience • 2024</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Particle Effects Canvas -->
+    <canvas id="effectsCanvas" class="effects-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
